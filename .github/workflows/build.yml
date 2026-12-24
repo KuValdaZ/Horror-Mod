@@ -26,7 +26,7 @@ jobs:
           curl -f -L -o mdk.zip "https://${HOST}/${PATH_URL}/forge-1.20.1-47.3.0-mdk.zip"
           unzip -q mdk.zip -d mdk_temp
           cp -rn mdk_temp/* .
-          rm -rf mdk.zip mdk_temp src/main/java/com/example/examplemod/ExampleMod.java
+          rm -rf mdk.zip mdk_temp src/main/java/com/example/examplemod/ExampleMod.java src/main/java/com/example/examplemod/Config.java
 
       - name: Подключение GeckoLib в build.gradle
         run: |
@@ -48,4 +48,3 @@ jobs:
         with:
           name: HorrorMod-1.20.1
           path: build/libs/*.jar
- rm -rf mdk.zip mdk_temp src/main/java/com/example/examplemod/ExampleMod.java src/main/java/com/example/examplemod/Config.java
