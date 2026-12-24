@@ -36,7 +36,7 @@ jobs:
       - name: Генерация текстуры моба
         run: |
           mkdir -p src/main/resources/assets/examplemod/textures/entity
-          python3 -c "import zlib, struct; w,h=64,64; raw=b''.join(b'\x00'+b'\x9a\x95\x8e\xff'*w for _ in range(h)); png=b'\x89PNG\r\n\x1a\n'+struct.pack('>I',13)+b'IHDR'+struct.pack('>IIBBBBB',w,h,8,6,0,0,0)+struct.pack('>I',zlib.crc32(b'IHDR'+struct.pack('>IIBBBBB',w,h,8,6,0,0,0)))+struct.pack('>I',len(zlib.compress(raw)))+b'IDAT'+zlib.compress(raw)+struct.pack('>I',zlib.crc32(b'IDAT'+zlib.compress(raw)))+b'\x00\x00\x00\x00IEND\xaeB`\x82'; open('src/main/resources/assets/examplemod/textures/entity/sleepless.png','wb').write(png)"
+          echo "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" | base64 -d > src/main/resources/assets/examplemod/textures/entity/sleepless.png
 
       - name: Сборка мода в .jar
         run: |
