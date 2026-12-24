@@ -1,0 +1,50 @@
+name: Build Minecraft Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Загрузка файлов репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Скачивание официального шаблона Forge 1.20.1
+        run: |
+          HOST="maven.minecraftforge.net"
+          PATH_URL="net/minecraftforge/forge/1.20.1-47.3.0"
+          curl -f -L -o mdk.zip "https://${HOST}/${PATH_URL}/forge-1.20.1-47.3.0-mdk.zip"
+          unzip -q mdk.zip -d mdk_temp
+          cp -rn mdk_temp/* .
+          rm -rf mdk.zip mdk_temp src/main/java/com/example/examplemod/ExampleMod.java
+
+      - name: Подключение GeckoLib в build.gradle
+        run: |
+          sed -i 's/repositories {/repositories {\n    maven { url = "https:\/\/dl.cloudsmith.io\/public\/geckolib3\/geckolib\/maven\/" }/' build.gradle
+          sed -i 's/dependencies {/dependencies {\n    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9")/' build.gradle
+
+      - name: Генерация текстуры моба
+        run: |
+          mkdir -p src/main/resources/assets/examplemod/textures/entity
+          python3 -c "import zlib, struct; w,h=64,64; raw=b''.join(b'\x00'+b'\x9a\x95\x8e\xff'*w for _ in range(h)); png=b'\x89PNG\r\n\x1a\n'+struct.pack('>I',13)+b'IHDR'+struct.pack('>IIBBBBB',w,h,8,6,0,0,0)+struct.pack('>I',zlib.crc32(b'IHDR'+struct.pack('>IIBBBBB',w,h,8,6,0,0,0)))+struct.pack('>I',len(zlib.compress(raw)))+b'IDAT'+zlib.compress(raw)+struct.pack('>I',zlib.crc32(b'IDAT'+zlib.compress(raw)))+b'\x00\x00\x00\x00IEND\xaeB`\x82'; open('src/main/resources/assets/examplemod/textures/entity/sleepless.png','wb').write(png)"
+
+      - name: Сборка мода в .jar
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Сохранение готового файла
+        uses: actions/upload-artifact@v4
+        with:
+          name: HorrorMod-1.20.1
+          path: build/libs/*.jar
