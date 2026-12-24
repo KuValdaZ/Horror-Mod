@@ -1,0 +1,73 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sleepless",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1.25, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot":,
+          "rotation":,
+          "cubes": [
+            {"origin": [-3.5, 14, -2], "size":, "uv":}
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot":,
+          "rotation": [-22, 0, 0],
+          "cubes": [
+            {"origin": [-4, 27, -4], "size":, "uv":}
+          ]
+        },
+        {
+          "name": "right_arm",
+          "parent": "body",
+          "pivot": [-4.5, 26, 0],
+          "rotation": [-28, 0, 4],
+          "cubes": [
+            {"origin": [-6.5, 10, -1.5], "size":, "uv":}
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "body",
+          "pivot": [4.5, 26, 0],
+          "rotation": [-28, 0, -4],
+          "cubes": [
+            {"origin": [3.5, 10, -1.5], "size":, "uv":}
+          ]
+        },
+        {
+          "name": "right_leg",
+          "parent": "root",
+          "pivot": [-2, 14, 0],
+          "cubes": [
+            {"origin": [-3.5, 0, -1.5], "size":, "uv":}
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "root",
+          "pivot":,
+          "cubes": [
+            {"origin": [0.5, 0, -1.5], "size":, "uv":}
+          ]
+        }
+      ]
+    }
+  ]
+}
