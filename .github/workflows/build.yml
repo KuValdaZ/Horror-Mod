@@ -48,3 +48,4 @@ jobs:
         with:
           name: HorrorMod-1.20.1
           path: build/libs/*.jar
+ rm -rf mdk.zip mdk_temp src/main/java/com/example/examplemod/ExampleMod.java src/main/java/com/example/examplemod/Config.java
